@@ -3,144 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Ali Zaheer | Entrepreneur & Tech Strategist</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- FontAwesome for professional icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>SSUET Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Theme Settings & Notifications -->
+    <div id="notification-container"></div>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo-image-container">
-                <!-- Apni logo image file ka path yahan likhein (e.g., logos/my-logo.png) -->
-                <img src="Gemini_Generated_Image_f7icmyf7icmyf7ic-removebg-preview.png" alt="Muhammad Ali Zaheer Logo" class="header-logo">
-            </a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#focus">Focus</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#vision">Vision</a></li>
-            </ul>
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+    <!-- Login Screen -->
+    <main id="login-view" class="active">
+        <div class="particles" id="particles"></div>
+        <div class="login-card glassmorphism">
+            <!-- <div class="brand">
+                <div class="logo">SSUET</div>
+                <h2>Student Portal</h2>
+                <p>Sir Syed University of Engineering & Technology</p>
+            </div> -->
+            <div class="brand">
+            <!-- src mein apne logo ka naam likhein, jaise 'ssuet-logo.png' -->
+            <img src="_2_27596.png" alt="SSUET Logo" class="login-logo">
+            <h2>Student Portal</h2>
+            <p>Sir Syed University of Engineering & Technology</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="reg-number">Registration Number</label>
+                    <input type="text" id="reg-number" value="2022-BSE-185" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" value="password123" required>
+                </div>
+                <div class="form-actions">
+                    <label class="remember"><input type="checkbox" checked> Remember Me</label>
+                    <a href="#" class="forgot">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary" id="login-btn">
+                    <span class="btn-text">Login</span>
+                    <div class="loader hidden"></div>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Main Application Screen -->
+    <main id="app-view" class="hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">SSUET</div>
+                <button id="close-sidebar" class="mobile-only">&times;</button>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <!-- Navigation items injected via JS -->
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="topbar glassmorphism">
+                <div class="topbar-left">
+                    <button id="toggle-sidebar" class="menu-btn">&#9776;</button>
+                    <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search everywhere...">
+                    </div>
+                    <button class="icon-btn theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+                    <button class="icon-btn notification-btn" id="bell-btn">
+                        🔔<span class="badge" id="unread-count">3</span>
+                    </button>
+                    <div class="profile-dropdown">
+                        <div class="avatar" id="header-avatar">SI</div>
+                        <div class="dropdown-menu hidden" id="profile-menu">
+                            <a href="#" data-view="Profile">My Profile</a>
+                            <a href="#" data-view="Settings">Settings</a>
+                            <a href="#" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Container -->
+            <div class="content-container" id="content-area">
+                <!-- Views injected via JS -->
             </div>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header id="home" class="hero-section">
-        <div class="hero-container">
-            <div class="hero-text scroll-reveal-left">
-                <h1>Muhammad Ali Zaheer</h1>
-                <h2 class="dynamic-subtitle">Entrepreneur & AI Advocate</h2>
-                <p>Building technology-driven businesses, advancing AI adoption, and empowering the next generation of founders to scale global products.</p>
-                <div class="hero-badges">
-                    <span class="badge">Founder & CEO, Innovizes</span>
-                    <span class="badge">Bros Group LLC</span>
-                </div>
-                <div class="cta-buttons">
-                    <a href="#about" class="btn btn-primary">Explore Profile</a>
-                    <a href="https://www.linkedin.com/in/muhammad-ali-1bb21525a/" target="_blank" class="btn btn-secondary"><i class="fab fa-linkedin"></i> Connect on LinkedIn</a>
-                </div>
+        
+        <!-- AI Assistant Chatbot -->
+        <div class="ai-assistant-widget closed" id="ai-widget">
+            <div class="ai-header" id="ai-toggle">
+                <span>AI Academic Assistant</span>
+                <span class="ai-icon">✨</span>
             </div>
-            <div class="hero-image-wrapper scroll-reveal-right">
-                <div class="image-bg-glow"></div>
-                <!-- Replace 'profile.jpg' with your actual image path -->
-                <img src="profile.jpg" alt="Muhammad Ali Zaheer" class="hero-image" onerror="this.src='1768142166230.jpeg'">
-            </div>
-        </div>
-    </header>
-
-    <!-- About Section -->
-    <section id="about" class="about-section section-padding">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">About Me</h2>
-            <div class="about-grid">
-                <div class="about-info card scroll-reveal">
-                    <h3>The Venture Mindset</h3>
-                    <p>I am a Pakistani entrepreneur, technology strategist, and startup founder focused on digital transformation, software development, and machine intelligence. As the leader behind <strong>Innovizes</strong> and key initiatives at <strong>Bros Group LLC</strong>, I build business ecosystems engineered for the global digital marketplace.</p>
-                    <p>I strongly advocate for self-reliance and practical execution over conventional paths, regularly sharing actionable insights on the future of work and tech innovation.</p>
+            <div class="ai-body">
+                <div class="ai-messages" id="ai-messages">
+                    <div class="msg ai">Hello! I'm your SSUET AI Assistant. How can I help you with your academics today?</div>
                 </div>
-                <div class="certifications-box card scroll-reveal">
-                    <h3>Verified Credentials</h3>
-                    <ul class="cert-list">
-                        <li><i class="fas fa-certificate text-gradient"></i> Microsoft Azure Certification</li>
-                        <li><i class="fas fa-network-wired text-gradient"></i> Cisco CCNA Routing & Switching</li>
-                        <li><i class="fas fa-code-branch text-gradient"></i> Git Fundamentals (10Pearls)</li>
-                        <li><i class="fas fa-trophy text-gradient"></i> Hybrid Programming Competition (Topcoder)</li>
-                    </ul>
+                <div class="ai-input">
+                    <input type="text" id="ai-input-field" placeholder="Ask about fees, GPA, courses...">
+                    <button id="ai-send">➤</button>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Core Focus Areas -->
-    <section id="focus" class="focus-section section-padding">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">Strategic Focus</h2>
-            <div class="grid-3 scroll-reveal">
-                <div class="focus-card card">
-                    <div class="icon-box"><i class="fas fa-brain"></i></div>
-                    <h3>Artificial Intelligence</h3>
-                    <p>Demystifying and integrating advanced algorithms into scalable business strategies, replacing repetitive processes with predictive infrastructure.</p>
-                </div>
-                <div class="focus-card card">
-                    <div class="icon-box"><i class="fas fa-rocket"></i></div>
-                    <h3>Startup Incubation</h3>
-                    <p>Guiding early-stage teams through architecture, product development, market fit, and scalable operational models.</p>
-                </div>
-                <div class="focus-card card">
-                    <div class="icon-box"><i class="fas fa-laptop-code"></i></div>
-                    <h3>SaaS & Development</h3>
-                    <p>Overseeing the architectural delivery of multi-tenant web systems, custom applications, and clean automation pipelines.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Grid -->
-    <section id="skills" class="skills-section section-padding">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">Expertise Matrix</h2>
-            <div class="skills-wrapper scroll-reveal">
-                <div class="skill-tag">Business Strategy</div>
-                <div class="skill-tag">Startup Development</div>
-                <div class="skill-tag">AI Integration</div>
-                <div class="skill-tag">Software Engineering</div>
-                <div class="skill-tag">Digital Transformation</div>
-                <div class="skill-tag">Product Management</div>
-                <div class="skill-tag">Innovation Strategy</div>
-                <div class="skill-tag">Executive Coaching</div>
-                <div class="skill-tag">Automation Systems</div>
-                <div class="skill-tag">Team Architecture</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vision Statement & Thought Leadership -->
-    <section id="vision" class="vision-section section-padding">
-        <div class="container">
-            <div class="vision-banner card scroll-reveal">
-                <h2>The Core Vision</h2>
-                <blockquote>
-                    "Making AI accessible for modern enterprises, helping founders build scalable operations, and positioning regional technology ecosystems directly into the global digital market."
-                </blockquote>
-                <div class="divider"></div>
-                <p class="vision-note">I regularly write and lecture on the realities of automation replacing mechanical workflows, building a robust founder mindset, and steering the remote work economy toward sustainable, high-value professional output.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2026 Muhammad Ali Zaheer. All Rights Reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
